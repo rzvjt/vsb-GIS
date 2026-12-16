@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LIDAR heightmap map overlay</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>html, body, #map { height: 100%; margin: 0; }</style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+  const southWest = [49.8503474, 18.5197889];
+  const northEast = [49.8557608, 18.5265609];
+
+  const imageUrl = "../results/map_overlay/heightmap_north_up.png";
+
+  const bounds = L.latLngBounds(southWest, northEast);
+  const map = L.map("map").fitBounds(bounds);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap contributors",
+  }).addTo(map);
+  L.imageOverlay(imageUrl, bounds, { opacity: 0.7 }).addTo(map);
+</script>
+</body>
+</html>
